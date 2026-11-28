@@ -1,33 +1,41 @@
-import { ArrowRight } from 'lucide-react';
-import { brandImageSrc } from '@/lib/brands';
-import type { Brand } from '@/lib/types';
+import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 
-type FeaturedBrandsProps = {
-  brands: Brand[];
-  onViewAll: () => void;
-  onSelectBrand: (brand: Brand) => void;
-};
+const BRANDS = ['SAMSUNG', 'ASUS', 'HP', 'MICROSOFT', 'TP-LINK', 'CISCO', 'LENOVO', 'UBIQUITI'];
 
-export function FeaturedBrands({ brands, onViewAll, onSelectBrand }: FeaturedBrandsProps) {
+export const FeaturedBrands: React.FC = () => {
   return (
-    <section className="featured-brands">
-      <div className="featured-brands-head">
-        <div>
-          <div className="section-kicker">Marcas oficiales</div>
-          <h2>Confianza de las mejores marcas</h2>
+    <section id="marcas" className="py-12 bg-white dark:bg-slate-900 border-y border-slate-200 dark:border-slate-800 transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-8">
+          <div>
+            <span className="text-xs font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400">
+              Marcas Oficiales
+            </span>
+            <h2 className="text-2xl font-bold text-slate-900 dark:text-white mt-1">
+              Confianza de las mejores marcas
+            </h2>
+          </div>
+          <a
+            href="#catalogo"
+            className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-600 dark:text-cyan-400 hover:underline"
+          >
+            Ver todas las marcas
+            <ArrowUpRight className="w-4 h-4" />
+          </a>
         </div>
-        <button className="outline-button" onClick={onViewAll}>
-          Ver todas las marcas <ArrowRight size={16} />
-        </button>
-      </div>
-      <div className="featured-brands-row">
-        {brands.slice(0, 6).map((brand) => (
-          <button className="featured-brand" key={brand.id} onClick={() => onSelectBrand(brand)}>
-            <img src={brandImageSrc(brand)} alt={`Logo de ${brand.name}`} loading="lazy" />
-            <span>{brand.name}</span>
-          </button>
-        ))}
+
+        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
+          {BRANDS.map((brand) => (
+            <div
+              key={brand}
+              className="h-16 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/60 flex items-center justify-center px-4 font-extrabold text-sm tracking-wider text-slate-600 dark:text-slate-300 hover:border-cyan-500 hover:text-cyan-600 dark:hover:text-cyan-400 transition-all cursor-pointer"
+            >
+              {brand}
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );
-}
+};

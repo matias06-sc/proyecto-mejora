@@ -1,126 +1,118 @@
-import { useEffect, useState } from 'react';
-import { Menu, ShoppingCart } from 'lucide-react';
-import { BrandLogo } from '@/components/layout/BrandLogo';
-import type { Page } from '@/lib/types';
+import React, { useEffect, useState } from 'react';
+import { Sun, Moon, ShoppingCart, Menu, X } from 'lucide-react';
+import { BrandLogo } from './BrandLogo';
 
-type SiteHeaderProps = {
-  page: Page;
-  cartCount: number;
-  onNavigate: (page: Page) => void;
-  onGoSection: (id: string) => void;
-  onOpenCart: () => void;
-};
+interface SiteHeaderProps {
+  cartCount?: number;
+  onOpenCart?: () => void;
+}
 
-export function SiteHeader({
-  page,
-  cartCount,
-  onNavigate,
-  onGoSection,
+export const SiteHeader: React.FC<SiteHeaderProps> = ({
+  cartCount = 0,
   onOpenCart,
-}: SiteHeaderProps) {
-  const [menuOpen, setMenuOpen] = useState(false);
+}) => {
+  const [darkMode, setDarkMode] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return localStorage.getItem('theme') === 'dark';
+    }
+    return false;
+  });
+
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   useEffect(() => {
-    setMenuOpen(false);
-  }, [page]);
+    const root = document.documentElement;
+    if (darkMode) {
+      root.classList.add('dark');
+      localStorage.setItem('theme', 'dark');
+    } else {
+      root.classList.remove('dark');
+      localStorage.setItem('theme', 'light');
+    }
+  }, [darkMode]);
 
-  function goToPage(nextPage: Page) {
-    setMenuOpen(false);
-    onNavigate(nextPage);
-  }
-
-  function goToSection(id: string) {
-    setMenuOpen(false);
-    onGoSection(id);
-  }
+  const navLinks = [
+    { label: 'Inicio', href: '#inicio' },
+    { label: 'Tienda', href: '#catalogo' },
+    { label: 'Marcas', href: '#marcas' },
+    { label: 'Catálogo', href: '#catalogo' },
+    { label: 'Nosotros', href: '#nosotros' },
+    { label: 'Contacto', href: '#contacto' },
+  ];
 
   return (
-    <header className="site-header">
-      <a
-        className="brand-lockup"
-        href="#inicio"
-        aria-label="D’Lu Store inicio"
-        onClick={(event) => {
-          event.preventDefault();
-          goToPage({ name: 'home' });
-        }}
-      >
-        <BrandLogo />
-      </a>
-      <nav className={`main-nav ${menuOpen ? 'is-open' : ''}`}>
-        <a
-          href="#inicio"
-          className={page.name === 'home' ? 'active' : ''}
-          onClick={(event) => {
-            event.preventDefault();
-            goToPage({ name: 'home' });
-          }}
-        >
-          Inicio
+    <header className="sticky top-0 z-50 w-full border-b border-slate-200/80 dark:border-slate-800 bg-white/90 dark:bg-slate-950/90 backdrop-blur-md transition-colors">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        {/* Logotipo DLU STORE */}
+        <a href="#inicio" className="focus:outline-none shrink-0">
+          <BrandLogo />
         </a>
-        <a
-          href="#/tienda"
-          className={
-            page.name === 'store' || page.name === 'product' || page.name === 'payment'
-              ? 'active'
-              : ''
-          }
-          onClick={(event) => {
-            event.preventDefault();
-            goToPage({ name: 'store' });
-          }}
-        >
-          Tienda
-        </a>
-        <a
-          href="#/marcas"
-          className={page.name === 'brands' || page.name === 'brand' ? 'active' : ''}
-          onClick={(event) => {
-            event.preventDefault();
-            goToPage({ name: 'brands' });
-          }}
-        >
-          Marcas
-        </a>
-        <a
-          href="#catalogo"
-          onClick={(event) => {
-            event.preventDefault();
-            goToSection('catalogo');
-          }}
-        >
-          Catálogo
-        </a>
-        <a
-          href="#empresa"
-          onClick={(event) => {
-            event.preventDefault();
-            goToSection('empresa');
-          }}
-        >
-          Nosotros
-        </a>
-        <a href="#contacto" onClick={() => setMenuOpen(false)}>
-          Contacto
-        </a>
-      </nav>
-      <div className="header-actions">
-        <button
-          className="header-cart"
-          onClick={onOpenCart}
-          aria-label={`Abrir carrito con ${cartCount} productos`}
-        >
-          <ShoppingCart size={19} />
-          {cartCount > 0 && <span className="cart-count">{cartCount}</span>}
-        </button>
-        <button
-          className="menu-button"
-          aria-label="Abrir menú"
-          onClick={() => setMenuOpen(!menuOpen)}
-        >
-          <Menu size={22} />
-        </button>
+
+        {/* Navegación Desktop */}
+        <nav className="hidden md:flex items-center gap-7">
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              className="text-sm font-medium text-slate-600 hover:text-cyan-600 dark:text-slate-300 dark:hover:text-cyan-400 transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Controles: Modo Claro/Oscuro + Carrito + Menú Móvil */}
+        <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setDarkMode((prev) => !prev)}
+            aria-label="Cambiar entre modo claro y modo nocturno"
+            title={darkMode ? 'Cambiar a modo claro' : 'Cambiar a modo nocturno'}
+            className="p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-amber-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all cursor-pointer"
+          >
+            {darkMode ? <Sun className="w-5 h-5" /> : <Moon className="w-5 h-5" />}
+          </button>
+
+          <button
+            type="button"
+            onClick={onOpenCart}
+            aria-label="Abrir carrito de compras"
+            className="relative p-2 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-100/80 dark:bg-slate-900 text-slate-700 dark:text-slate-200 hover:border-cyan-500 transition-all cursor-pointer"
+          >
+            <ShoppingCart className="w-5 h-5" />
+            {cartCount > 0 && (
+              <span className="absolute -top-1.5 -right-1.5 h-5 w-5 rounded-full bg-cyan-500 text-[11px] font-bold text-white flex items-center justify-center">
+                {cartCount}
+              </span>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Abrir menú de navegación"
+            className="md:hidden p-2 rounded-lg text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors"
+          >
+            {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          </button>
+        </div>
       </div>
+
+      {/* Menú Móvil */}
+      {mobileMenuOpen && (
+        <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-4 space-y-2">
+          {navLinks.map((link) => (
+            <a
+              key={link.label}
+              href={link.href}
+              onClick={() => setMobileMenuOpen(false)}
+              className="block py-2 text-sm font-medium text-slate-700 dark:text-slate-200 hover:text-cyan-500 transition-colors"
+            >
+              {link.label}
+            </a>
+          ))}
+        </div>
+      )}
     </header>
   );
-}
+};

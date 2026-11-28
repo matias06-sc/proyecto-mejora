@@ -1,0 +1,67 @@
+:root {
+  --bg: #000;
+  --surface: #0a0a0a;
+  --line: rgba(255, 255, 255, 0.12);
+  --text: #fff;
+  --muted: #c9b79c;
+  --accent: #3fd5e0;
+  --ok: #22c55e;
+}
+
+html, body, #root {
+  background: var(--bg) !important;
+  color: var(--text);
+  font-family: 'Space Grotesk', system-ui, sans-serif !important;
+}
+
+h1, h2, h3, h4 { color: var(--text); letter-spacing: -0.03em; font-weight: 600; }
+h1 em, h1 span, h2 em { color: var(--accent); font-style: normal; }
+p { color: var(--muted); }
+a { color: inherit; text-decoration: none; }
+
+header, [class*="header"] {
+  background: var(--bg) !important;
+  border-bottom: 1px solid var(--line);
+  color: var(--text);
+}
+footer, [class*="footer"] {
+  background: var(--bg) !important;
+  border-top: 1px solid var(--line);
+  color: var(--text);
+}
+
+[class*="brands"], [class*="benefits"], [class*="strip"], [class*="featured"] {
+  background: var(--bg) !important;
+}
+
+[class*="card"], [class*="tile"], [class*="benefit"] {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  border-radius: 12px;
+  color: var(--text);
+  box-shadow: none !important;
+}
+[class*="card"]:hover { border-color: var(--accent) !important; }
+
+[class*="eyebrow"], [class*="kicker"], [class*="label"] {
+  color: var(--accent) !important;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+button, [class*="button"], [class*="btn"] { font-family: inherit; border-radius: 8px; }
+[class*="primary"] {
+  background: var(--accent) !important;
+  color: #001014 !important;
+  border: none !important;
+}
+
+input, select, textarea {
+  background: var(--surface) !important;
+  border: 1px solid var(--line) !important;
+  color: var(--text) !important;
+  border-radius: 8px;
+}
+input::placeholder { color: #777; }
+
+[class*="stock"], [class*="available"], [class*="status"] { color: var(--ok) !important; }
