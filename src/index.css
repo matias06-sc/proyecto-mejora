@@ -1110,7 +1110,7 @@ footer p {
 }
 .brands-hero-art {
   position: relative;
-  min-height: 380px;
+  min-height: 430px;
   border: 1px solid var(--line);
   border-radius: 18px;
   background: linear-gradient(145deg, var(--blue-soft), var(--surface-2));
@@ -1124,18 +1124,19 @@ footer p {
 }
 .brand-orbit {
   position: absolute;
-  width: 150px;
-  padding: 18px;
-  border-radius: 14px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+  width: 190px;
+  padding: 22px;
+  border-radius: 16px;
+  background: linear-gradient(160deg, #ffffff, #f3ecdd);
+  border: 1px solid rgba(11, 33, 64, 0.08);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.35);
 }
 .brand-orbit img {
   width: 100%;
-  height: 58px;
+  height: 76px;
   object-fit: contain;
   display: block;
+  filter: brightness(0.5) saturate(1.2);
 }
 .brand-orbit-0 {
   top: 9%;
@@ -1170,7 +1171,7 @@ footer p {
 }
 .brand-card {
   border: 1px solid var(--line);
-  background: var(--surface);
+  background: linear-gradient(160deg, #ffffff, #f3ecdd);
   border-radius: 12px;
   overflow: hidden;
   text-align: left;
@@ -1191,7 +1192,7 @@ footer p {
   display: grid;
   place-items: center;
   padding: 26px;
-  background: linear-gradient(120deg, #081a33, #123a6b);
+  background: transparent;
   border-bottom: 1px solid var(--line);
   overflow: hidden;
 }
@@ -1200,6 +1201,7 @@ footer p {
   max-height: 74px;
   object-fit: contain;
   display: block;
+  filter: brightness(0.5) saturate(1.2);
   transition: transform 0.45s cubic-bezier(0.2, 0.75, 0.25, 1);
 }
 .brand-card:hover .brand-card-media img {
@@ -1211,6 +1213,7 @@ footer p {
   justify-content: space-between;
   gap: 14px;
   padding: 18px;
+  background: var(--navy);
 }
 .brand-card-body > span {
   display: grid;
@@ -1219,13 +1222,14 @@ footer p {
 .brand-card-body strong {
   font: 600 20px 'Plus Jakarta Sans';
   letter-spacing: -0.03em;
+  color: #f2f7ff;
 }
 .brand-card-body small {
   font-size: 12px;
-  color: var(--muted);
+  color: #a9bcd8;
 }
 .brand-card-body svg {
-  color: var(--blue-bright);
+  color: #5aa3ff;
   flex: none;
 }
 .brand-collage-section {
@@ -1243,9 +1247,9 @@ footer p {
 }
 .brand-collage-tile {
   aspect-ratio: 1/1;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(11, 33, 64, 0.1);
   border-radius: 9px;
-  background: var(--surface);
+  background: linear-gradient(160deg, #ffffff, #f3ecdd);
   display: grid;
   place-items: center;
   padding: 10px;
@@ -1255,15 +1259,14 @@ footer p {
   max-width: 100%;
   max-height: 72%;
   object-fit: contain;
-  opacity: 0.85;
+  filter: brightness(0.5) saturate(1.2);
 }
 .brand-collage-tile:hover {
   transform: translateY(-3px) scale(1.03);
   border-color: var(--blue-bright);
-  background: var(--blue-soft);
+  background: linear-gradient(160deg, #ffffff, #eae0cc);
 }
 .brand-collage-tile:hover img {
-  opacity: 1;
   transform: scale(1.06);
 }
 .brand-detail-page {
@@ -2625,7 +2628,7 @@ footer {
     gap: 40px;
   }
   .brands-hero-art {
-    min-height: 300px;
+    min-height: 360px;
   }
   .brand-grid {
     grid-template-columns: repeat(2, 1fr);
@@ -2845,14 +2848,14 @@ footer {
     font-size: 15px;
   }
   .brands-hero-art {
-    min-height: 280px;
+    min-height: 330px;
   }
   .brand-orbit {
-    width: 124px;
-    padding: 14px;
+    width: 150px;
+    padding: 16px;
   }
   .brand-orbit img {
-    height: 46px;
+    height: 58px;
   }
   .brands-section {
     padding-left: 24px;
