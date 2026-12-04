@@ -46,7 +46,7 @@ export function StorePage({ products, categories, brands, onSelectProduct }: Sto
     [products, search, categoryFilter, brandFilter, minPrice, maxPrice, sort],
   );
 
-  const pageSize = usePageSize(5);
+  const pageSize = usePageSize(6, 7);
   const totalPages = Math.max(1, Math.ceil(filteredProducts.length / pageSize));
   const currentPage = Math.min(page, totalPages);
   const paginatedProducts = filteredProducts.slice(
