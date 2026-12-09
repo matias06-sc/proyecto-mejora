@@ -99,7 +99,9 @@ export function PageContent({
     <BrandDetailPage
       brand={activeBrand}
       products={products}
+      brands={brands}
       onBack={() => onNavigate({ name: 'brands' })}
+      onSelectBrand={(brand) => onNavigate({ name: 'brand', brandId: brand.id })}
       onSelectProduct={onSelectProduct}
     />
   ) : (
